@@ -1,0 +1,33 @@
+h1{
+color:#4675b3;
+font-size:60px;
+font-family:Arial;
+text-align:center;
+   }
+
+p{
+color:#66a644;
+font-size:18px;
+text-align:center;
+  }
+
+#firstname{
+color:#8658cc;
+font-size:18px;
+text-align:center;
+ }
+
+.abdullah{
+color:#7a273d;
+font-size:60px;
+text-align:center;
+font-family:Helvetica;
+ }
+
+button{
+color:#ada85f;
+font-size:18px;
+text-align:center;
+background-color:black;
+font-family:popins;
+ }
