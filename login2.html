@@ -3,322 +3,359 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chic Threads - Login</title>
-    <link rel="stylesheet" href="style.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+    <title>STERLING - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
 
-body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    background: #000;
-    overflow: hidden;
-    color: #fff;
-}
+        .login-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
 
-.background-animation {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-}
+        .login-container:hover {
+            transform: translateY(-5px);
+        }
 
-.background-animation span {
-    position: absolute;
-    bottom: -100px;
-    background: #47a3e3;
-    animation: animate linear infinite;
-}
+        .logo-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
 
-.background-animation span:nth-child(1) {
-    width: 100px;
-    height: 100px;
-    left: 10%;
-    animation-duration: 10s;
-}
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #c9a876 0%, #b8956a 100%);
+            border-radius: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 20px rgba(201, 168, 118, 0.3);
+        }
 
-.background-animation span:nth-child(2) {
-    width: 150px;
-    height: 150px;
-    left: 30%;
-    animation-duration: 8s;
-}
+        .logo i {
+            font-size: 36px;
+            color: #1a1a1a;
+        }
 
-.background-animation span:nth-child(3) {
-    width: 120px;
-    height: 120px;
-    left: 50%;
-    animation-duration: 12s;
-}
+        .brand-name {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
 
-.background-animation span:nth-child(4) {
-    width: 80px;
-    height: 80px;
-    left: 70%;
-    animation-duration: 9s;
-}
+        .brand-tagline {
+            color: #c9a876;
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
 
-.background-animation span:nth-child(5) {
-    width: 130px;
-    height: 130px;
-    left: 90%;
-    animation-duration: 11s;
-}
+        .form-title {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 32px;
+            opacity: 0.9;
+        }
 
-@keyframes animate {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0.5;
-        border-radius: 50%;
-    }
-    100% {
-        transform: translateY(-1000px) rotate(720deg);
-        opacity: 0;
-        border-radius: 0;
-    }
-}
+        .form-group {
+            position: relative;
+            margin-bottom: 24px;
+        }
 
-.wrapper {
-    position: relative;
-    z-index: 2;
-    width: 420px;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    border-radius: 10px;
-    padding: 30px 40px;
-    text-align: center;
-    animation: fadeInScale 1s ease-in-out forwards;
-}
+        .form-group i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #c9a876;
+            font-size: 16px;
+            z-index: 1;
+        }
 
-@keyframes fadeInScale {
-    from {
-        opacity: 0;
-        transform: scale(0.9);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
+        .form-input {
+            width: 100%;
+            padding: 16px 16px 16px 48px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
 
-.wrapper h1 {
-    font-size: 36px;
-    animation: slideInLeft 0.8s ease-out;
-}
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
 
-.wrapper p {
-    font-size: 14px;
-    margin-top: 5px;
-    color: #ccc;
-    animation: slideInRight 0.8s ease-out;
-}
+        .form-input:focus {
+            outline: none;
+            border-color: #c9a876;
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 0 3px rgba(201, 168, 118, 0.1);
+        }
 
-.wrapper .input-box {
-    position: relative;
-    width: 100%;
-    height: 50px;
-    margin: 30px 0;
-    transition: transform 0.3s ease;
-}
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
 
-.wrapper .input-box:hover {
-    transform: scale(1.02);
-}
+        .remember-me {
+            display: flex;
+            align-items: center;
+            color: #ffffff;
+            font-size: 14px;
+        }
 
-.input-box input {
-    width: 100%;
-    height: 100%;
-    background: transparent;
-    border: none;
-    outline: none;
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    border-radius: 40px;
-    font-size: 16px;
-    color: #fff;
-    padding: 20px 45px 20px 20px;
-}
+        .remember-me input[type="checkbox"] {
+            margin-right: 8px;
+            accent-color: #c9a876;
+        }
 
-.input-box input::placeholder {
-    color: #fff;
-    animation: placeholderFadeIn 1s ease-out;
-}
+        .forgot-password {
+            color: #c9a876;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
 
-@keyframes placeholderFadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
+        .forgot-password:hover {
+            color: #d4b380;
+            text-decoration: underline;
+        }
 
-.input-box i {
-    position: absolute;
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 20px;
-}
+        .login-button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #c9a876 0%, #b8956a 100%);
+            border: none;
+            border-radius: 12px;
+            color: #1a1a1a;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
 
-.wrapper .remember-forgot {
-    display: flex;
-    justify-content: space-between;
-    font-size: 14.5px;
-    margin: -15px 0 15px;
-}
+        .login-button:hover {
+            background: linear-gradient(135deg, #d4b380 0%, #c9a876 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(201, 168, 118, 0.3);
+        }
 
-.remember-forgot label input {
-    accent-color: #fff;
-    margin-right: 4px;
-}
+        .login-button:active {
+            transform: translateY(0);
+        }
 
-.remember-forgot a {
-    color: #fff;
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 24px 0;
+        }
 
-.remember-forgot a:hover {
-    text-decoration: underline;
-    color: #47a3e3;
-}
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
 
-.wrapper .btn {
-    width: 100%;
-    height: 45px;
-    background: #fff;
-    border: none;
-    outline: none;
-    border-radius: 40px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    cursor: pointer;
-    font-size: 16px;
-    color: #333;
-    font-weight: 600;
-    overflow: hidden;
-    position: relative;
-    z-index: 1;
-    transition: transform 0.3s ease;
-}
+        .divider span {
+            padding: 0 16px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
 
-.wrapper .btn:hover {
-    transform: scale(1.05);
-}
+        .social-login {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
 
-.wrapper .btn::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, #47a3e3, #66b0e8);
-    transition: left 0.5s ease;
-    z-index: -1;
-}
+        .social-btn {
+            flex: 1;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
 
-.wrapper .btn:hover::before {
-    left: 0;
-}
+        .social-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
 
-.wrapper .btn:hover {
-    color: #fff;
-}
+        .footer-text {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
 
-.wrapper .register-link {
-    font-size: 14.5px;
-    text-align: center;
-    margin-top: 20px;
-    animation: slideInUp 1s ease-out;
-}
+        .footer-text a {
+            color: #c9a876;
+            text-decoration: none;
+            font-weight: 500;
+        }
 
-.register-link p a {
-    color: #fff;
-    text-decoration: none;
-    font-weight: 600;
-}
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
 
-.register-link p a:hover {
-    text-decoration: underline;
-    color: #47a3e3;
-}
-
-@keyframes slideInLeft {
-    from {
-        opacity: 0;
-        transform: translateX(-50px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes slideInRight {
-    from {
-        opacity: 0;
-        transform: translateX(50px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes slideInUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-</style>
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 24px;
+            }
+            
+            .brand-name {
+                font-size: 24px;
+            }
+            
+            .form-title {
+                font-size: 20px;
+            }
+        }
+    </style>
 </head>
 <body>
-    <div class="background-animation">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
+    <div class="login-container">
+        <div class="logo-section">
+            <div class="logo">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <div class="brand-name">STERLING</div>
+            <div class="brand-tagline">Premium Menswear</div>
+        </div>
+
+        <h2 class="form-title">Welcome Back</h2>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" class="form-input" placeholder="Email Address" required>
+            </div>
+
+            <div class="form-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" class="form-input" placeholder="Password" required>
+            </div>
+
+            <div class="form-options">
+                <label class="remember-me">
+                    <input type="checkbox">
+                    Remember me
+                </label>
+                <a href="#" class="forgot-password">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="login-button">
+                <i class="fas fa-sign-in-alt" style="margin-right: 8px;"></i>
+                Sign In
+            </button>
+        </form>
+
+        <div class="divider">
+            <span>Or continue with</span>
+        </div>
+
+        <div class="social-login">
+            <button class="social-btn">
+                <i class="fab fa-google"></i>
+                Google
+            </button>
+            <button class="social-btn">
+                <i class="fab fa-apple"></i>
+                Apple
+            </button>
+        </div>
+
+        <div class="footer-text">
+            Don't have an account? <a href="#">Create Account</a>
+        </div>
     </div>
 
-    <div class="wrapper">
-        <form action="">
-            <h1>Chic Threads</h1>
-            <p>Login to your account</p>
-            <div class="input-box">
-                <input type="text" placeholder="Username" required>
-                <i class='bx bxs-user'></i>
-            </div>
-            <div class="input-box">
-                <input type="password" placeholder="Password" required>
-                <i class='bx bxs-lock-alt'></i>
-            </div>
-            <div class="remember-forgot">
-                <label><input type="checkbox"> Remember me</label>
-                <a href="#">Forgot Password?</a>
-            </div>
-            <button type="submit" class="btn">Login</button>
-            <div class="register-link">
-                <p>Don't have an account? <a href="#">Sign Up</a></p>
-            </div>
-        </form>
-    </div>
+    <script>
+        // Add form submission handling
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = this.querySelector('input[type="email"]').value;
+            const password = this.querySelector('input[type="password"]').value;
+            
+            if (email && password) {
+                // Simulate loading state
+                const button = this.querySelector('.login-button');
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing In...';
+                button.disabled = true;
+                
+                setTimeout(() => {
+                    alert('Login functionality would be implemented here!');
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                }, 2000);
+            }
+        });
+
+        // Add social login handlers
+        document.querySelectorAll('.social-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const provider = this.textContent.trim();
+                alert(`${provider} login would be implemented here!`);
+            });
+        });
+
+        // Add input focus effects
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+    </script>
 </body>
 </html>
